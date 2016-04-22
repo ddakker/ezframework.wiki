@@ -9,16 +9,15 @@
     					http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache.xsd">
 
 	<import resource="cache-ehcache.xml" />
-	<import resource="cache-ispn.xml" />
+	<!--<import resource="cache-ispn.xml" />-->
 
 	<cache:annotation-driven />
 
 	<bean id="cacheManager" class="org.springframework.cache.support.CompositeCacheManager">
 		<property name="cacheManagers">
 			<list>
-				<ref bean="redisCacheManager" />
 				<ref bean="ehCacheManager" />
-				<ref bean="jdgCacheManager" />
+				<!--<ref bean="ispnCacheManager" />-->
 			</list>
 		</property>
 		<!-- <property name="addNoOpCache" value="true" /> -->
