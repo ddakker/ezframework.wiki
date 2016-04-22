@@ -4,7 +4,9 @@
 다만 캐쉬명의 경우 프로젝트소스상에서 생성하지 않고, 서버 레벨에서 생성한 캐쉬명을 사용한다.
 
 ### 설정
-context-cache.xml
+> context-cache.xml
+
+```xml
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:cache="http://www.springframework.org/schema/cache"
@@ -27,9 +29,11 @@ context-cache.xml
 		<!-- <property name="addNoOpCache" value="true" /> -->
 	</bean>
 </beans>
-
+```
 
 > cache-ispn.xml
+
+```xml
 <beans xmlns="http://www.springframework.org/schema/beans"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:util="http://www.springframework.org/schema/util"
@@ -52,7 +56,7 @@ context-cache.xml
 	    <constructor-arg name="cacheName" value="TEST_CACHE" />
 	</bean>
 </beans>
-
+```
 
 ### 의존성
   * [[ezframework-web]]
