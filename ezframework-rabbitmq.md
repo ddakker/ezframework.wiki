@@ -8,36 +8,29 @@
 						   http://www.springframework.org/schema/rabbit/spring-rabbit-1.0.xsd
 						   http://www.springframework.org/schema/beans
 						   http://www.springframework.org/schema/beans/spring-beans.xsd">
-
 	<bean id="connectionFactory" class="org.springframework.amqp.rabbit.connection.CachingConnectionFactory">
 		<property name="addresses" value="${rabbitmq.host}" />
 		<property name="username" value="${rabbitmq.username}" />
 		<property name="password" value="${rabbitmq.password}" />
 		<property name="virtualHost" value="${rabbitmq.virtualHost}" />
 		<property name="channelCacheSize" value="25" />
-	</bean>
-	
-	<rabbit:template id="amqpTemplate" connection-factory="connectionFactory" />
-	
+	</bean>	
+	<rabbit:template id="amqpTemplate" connection-factory="connectionFactory" />	
 	<rabbit:admin connection-factory="connectionFactory" />
-
     <rabbit:queue name="sms" />
-
-	<bean id="smsListener" 	class="com.ezwel.sample.service.mq.listener.ezwelmind.SmsListener" />
-	
+	<bean id="smsListener" 	class="com.ezwel.sample.service.mq.listener.ezwelmind.SmsListener" />	
 	<rabbit:listener-container connection-factory="connectionFactory">
 		<rabbit:listener queues="sms" 		ref="smsListener" />
 	</rabbit:listener-container>
-
 </beans>
-<!--
-global-properties.xml
+```
 
-	<entry key="rabbitmq.host">192.168.110.146:5673,192.168.110.147:5673,192.168.110.146:5672,192.168.110.147:5672</entry><!-- 그 이외 192.168.112.21:5673,192.168.112.22:5673 -->
-	<entry key="rabbitmq.username">ezwel</entry>
-	<entry key="rabbitmq.password">ezwel</entry>
-	<entry key="rabbitmq.virtualHost">ezwelmind</entry>
--->
+> global-properties.xml
+```xml
+	<entry key="rabbitmq.host">localhost:5672,localhost:5673</entry>
+	<entry key="rabbitmq.username">ddakker</entry>
+	<entry key="rabbitmq.password">ddakker</entry>
+	<entry key="rabbitmq.virtualHost">ddakker</entry>
 ```
 
 ### 예제
