@@ -1,5 +1,6 @@
 ### 설정
 > context-mq.xml
+
 ```xml
 <beans xmlns="http://www.springframework.org/schema/beans" 
 	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
@@ -8,6 +9,7 @@
 						   http://www.springframework.org/schema/rabbit/spring-rabbit-1.0.xsd
 						   http://www.springframework.org/schema/beans
 						   http://www.springframework.org/schema/beans/spring-beans.xsd">
+
 	<bean id="connectionFactory" class="org.springframework.amqp.rabbit.connection.CachingConnectionFactory">
 		<property name="addresses" value="${rabbitmq.host}" />
 		<property name="username" value="${rabbitmq.username}" />
@@ -15,10 +17,15 @@
 		<property name="virtualHost" value="${rabbitmq.virtualHost}" />
 		<property name="channelCacheSize" value="25" />
 	</bean>	
+
 	<rabbit:template id="amqpTemplate" connection-factory="connectionFactory" />	
+
 	<rabbit:admin connection-factory="connectionFactory" />
-    <rabbit:queue name="sms" />
+
+	<rabbit:queue name="sms" />
+
 	<bean id="smsListener" 	class="org.ezdevgroup.sample.service.mq.listener.SmsListener" />	
+
 	<rabbit:listener-container connection-factory="connectionFactory">
 		<rabbit:listener queues="sms" 		ref="smsListener" />
 	</rabbit:listener-container>
@@ -26,6 +33,7 @@
 ```
 
 > global-properties.xml
+
 ```xml
 	<entry key="rabbitmq.host">localhost:5672,localhost:5673</entry>
 	<entry key="rabbitmq.username">ddakker</entry>
@@ -36,6 +44,7 @@
 ### 예제
 
 #### Sender
+
 ```java
 import javax.annotation.Resource;
 
@@ -69,6 +78,7 @@ public class RabbitMqSpringTest {
 ```
 
 #### receiver
+
 ```java
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageListener;
