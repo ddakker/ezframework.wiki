@@ -8,9 +8,8 @@
     					http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
     					http://www.springframework.org/schema/cache http://www.springframework.org/schema/cache/spring-cache.xsd">
 
-	<import resource="cache-redis.xml" />
 	<import resource="cache-ehcache.xml" />
-	<import resource="cache-jdg.xml" />
+	<import resource="cache-ispn.xml" />
 
 	<cache:annotation-driven />
 
