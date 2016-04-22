@@ -1,4 +1,3 @@
-# ezframework-web
 공통 표준 Framework 에서 제공하는 기능을 설명한다.
 
 ## 리소스 관리
