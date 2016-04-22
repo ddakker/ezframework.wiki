@@ -1,5 +1,3 @@
-## ezframework-ehcache
-
 설정 변경만으로 전환 및 동시 사용 가능하다.
 
 > context-cache.xml
