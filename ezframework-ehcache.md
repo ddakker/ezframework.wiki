@@ -1,5 +1,6 @@
 설정 변경만으로 전환 및 동시 사용 가능하다.
 
+### 설정
 > context-cache.xml
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
