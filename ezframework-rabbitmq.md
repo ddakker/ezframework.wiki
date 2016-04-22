@@ -1,5 +1,6 @@
 ### 설정
 > context-mq.xml
+```xml
 <beans xmlns="http://www.springframework.org/schema/beans" 
 	   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
 	   xmlns:rabbit="http://www.springframework.org/schema/rabbit" 
@@ -30,18 +31,19 @@
 
 </beans>
 <!--
-globals-properties.xml
+global-properties.xml
 
 	<entry key="rabbitmq.host">192.168.110.146:5673,192.168.110.147:5673,192.168.110.146:5672,192.168.110.147:5672</entry><!-- 그 이외 192.168.112.21:5673,192.168.112.22:5673 -->
 	<entry key="rabbitmq.username">ezwel</entry>
 	<entry key="rabbitmq.password">ezwel</entry>
 	<entry key="rabbitmq.virtualHost">ezwelmind</entry>
 -->
-
+```
 
 ### 예제
 
 #### Sender
+```java
 import javax.annotation.Resource;
 
 import org.junit.Test;
@@ -71,8 +73,10 @@ public class RabbitMqSpringTest {
 		}
 	}
 }
+```
 
 #### receiver
+```java
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.core.MessageListener;
 
@@ -86,5 +90,6 @@ public class SmsListener implements MessageListener {
 		// message: 내용이다~~
 	}
 }
+```
 
 
