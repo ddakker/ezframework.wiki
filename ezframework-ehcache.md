@@ -48,12 +48,12 @@
         </property>
     </bean>
 
-    <bean id="eCacheEvent" class="org.ezdevgroup.ezframework.ehcache.EhCache<T>">
+    <bean id="cacheEvent" class="org.ezdevgroup.ezframework.ehcache.EhCache<T>">
 	    <constructor-arg name="cacheManager" ref="ehCacheManager" />
 	    <constructor-arg name="cacheName" value="EVENT" />
 	</bean>
 
-	<bean id="eCacheBanner" class="org.ezdevgroup.ezframework.ehcache.EhCache<T>">
+	<bean id="cacheBanner" class="org.ezdevgroup.ezframework.ehcache.EhCache<T>">
 	    <constructor-arg name="cacheManager" ref="ehCacheManager" />
 	    <constructor-arg name="cacheName" value="BANNER" />
 	</bean>
@@ -112,7 +112,7 @@
 		"classpath*:config/spring/context-cache.xml",
 		"classpath*:config/spring/context-datasource.xml"
 })
-public class RedisTestCase {
+public class TestCase {
     @Resource Cache<String> cacheEvent;
     @Resource Cache<User> cacheBanner;
     
