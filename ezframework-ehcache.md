@@ -102,5 +102,80 @@
 </ehcache>
 ```
 
+데이터는 Object로도 사용 할 수 있지만, 해당 업무에 따라서 제너릭 하게 구성하여 사용하면 좋습니다.
+### 사용 예제
+
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration(locations = {
+		"classpath*:config/spring/context-common.xml",
+		"classpath*:config/spring/context-cache.xml",
+		"classpath*:config/spring/context-datasource.xml"
+})
+public class RedisTestCase {
+    @Resource Cache<String> cacheEvent;
+    @Resource Cache<User> cacheBanner;
+    
+    @Resource AuthService authService;
+
+
+    @Test
+    public void testKeyValue() {
+    	User user = new User();
+		user.setUserNm("ddakker");
+
+		cacheEvent.put("a", "zzz");
+		String a = cacheEvent.get("a");
+		System.out.println("a: " + a);
+
+		cacheBanner.put("user", user);
+		User resultUser = cacheBanner.get("user");
+		System.out.println("user: " + resultUser);
+    }
+
+}
+
+@Test
+public void testAnnotation() {
+    // DB 쿼리 호출
+    List<Auth> authList = authService.getList();
+    System.out.println("authList: " + authList);
+
+    // DB 쿼리 호출 않음
+    authList = authService.getList();
+    System.out.println("authList: " + authList);
+
+    Auth auth = new Auth();
+    auth.setSearchKey("AUTH_CD");
+    auth.setSearchKwd("ROLE_USER");
+
+    // DB 쿼리 호출
+    authList = authService.getList(auth);
+    System.out.println("authList user: " + authList);
+
+    // DB 쿼리 호출 않음
+    authList = authService.getList(auth);
+    System.out.println("authList user: " + authList);
+}
+```
+
+
+```java
+@Service
+public class AuthService {
+	@javax.annotation.Resource AuthMapper authMapper;
+
+	@Cacheable(value="BANNER")
+	public List<Auth> getList() {
+		return authMapper.getList(new Auth());
+	}
+
+	@Cacheable(value="EVENT")
+	public List<Auth> getList(Auth authVo) {
+		return authMapper.getList(authVo);
+	}
+}
+```
+
 ### 의존성
   * [[ezframework-web]]
