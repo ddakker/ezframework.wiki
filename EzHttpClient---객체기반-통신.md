@@ -150,13 +150,13 @@ public void test_BasicAccessAuthentication() {
 	EzHttpClient http = new EzHttpClient();
 
 	Map<String, Object> params = new HashMap<>();
-	params.put("test", "1234");
 
-	http.setUrl("http://localhost:8080/sample/bind/vali");
+	http.setUrl("http://localhost:8080/sample");
 
 	http.setMothod(EzHttpClient.POST);
-	http.setContentType(EzHttpClient.CONTENT_JSON);
-	http.setAccept(EzHttpClient.CONTENT_JSON);
+	//http.setContentType(EzHttpClient.CONTENT_JSON);
+	//http.setAccept(EzHttpClient.CONTENT_JSON);
+	http.setDataType(EzHttpClient.JSON);
 	http.setBody(params);
 	http.setCredentials(credentials);
 	http.send();
