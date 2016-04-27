@@ -139,3 +139,32 @@ public void testJson_객체주고받기() {
 	}
 }
 ```
+
+### 상황. HTTP Basic Authentication
+
+```java
+@Test
+public void test_BasicAccessAuthentication() {
+	UsernamePasswordCredentials credentials = new UsernamePasswordCredentials("admin@2001", "admin");
+
+	EzHttpClient http = new EzHttpClient();
+
+	Map<String, Object> params = new HashMap<>();
+	params.put("test", "1234");
+
+	http.setUrl("http://localhost:8080/sample/bind/vali");
+
+	http.setMothod(EzHttpClient.POST);
+	http.setContentType(EzHttpClient.CONTENT_JSON);
+	http.setAccept(EzHttpClient.CONTENT_JSON);
+	http.setBody(params);
+	http.setCredentials(credentials);
+	http.send();
+	System.out.println(http.getResultString());
+
+	Map<String, Object> resultMap = http.getResultClass(HashMap.class);
+	System.out.println(resultMap);
+
+	assertThat("성공 여부", resultMap, hasEntry("result", "0000"));
+}
+```
