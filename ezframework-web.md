@@ -19,10 +19,3 @@
   * [[ContentType에 따른 뷰처리]]
   * [[Spring El 의 유용한 활용방법]]
   * [[커스텀 태크]]
-
-### Cache
-캐쉬로는 서버 캐쉬로 EhCache 와 Infinispan 를 사용한다.
-상황에 따라 로컬 캐쉬로 EhCache를 사용 할 수 있고, 소스코드에서 아무런 수정 없이 전환 가능하게 설계되어 있다.
-  
-  * [[EhCache 설정 및 사용]]
-  * [[Infinispan 설정 및 사용]]
