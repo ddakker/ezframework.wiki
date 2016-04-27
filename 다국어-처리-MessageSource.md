@@ -1,6 +1,6 @@
 ### MessageSource 접근방법
 
-> globalProperties.xml
+> messages-properties.xml
 
 ```xml
 <properties>
