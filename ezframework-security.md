@@ -4,12 +4,12 @@ Spring Security는 인증 및 URL 패턴별 접근제어를 담당한다.
 현재 내부 표준프레임워크에서는 URL 패턴에 의한 접근제어만을 채택하고 있다.
 
 ### Spring Security
-  * [[테이블 구조]]
+  * [[테이블 구조|Spring Security 테이블 구조]]
   * [[설정]]
-    * [[기본]]
-    * [[확장]]
-  * [[관리 툴]]
-  * [[예제]]
+    * [[기본|Spring Security 기본]]
+    * [[확장-username 이외 추가 파리미터 및 HTTP BASE AUTH 인증|Spring Security 확장]]
+  * [[Spring Security 관리 툴 내장]]
+  * [[예제|Spring Security 예제]]
 
 ### 의존성
   * [[ezframework-web]]
