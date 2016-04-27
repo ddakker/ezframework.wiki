@@ -12,8 +12,7 @@
 * [[StringUtils]]
 
 ### Wapper Class
-* [[EzHttpClient]]
- * [[WAS 간 객체기반 통신(HTTP)]]
+* [[EzHttpClient - 객체기반 통신]]
 
 ### Dataaccess Class (Mybatis resultType)
 * [[EzMap]]
