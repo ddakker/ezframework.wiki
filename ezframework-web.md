@@ -13,7 +13,6 @@
 ### Controller
   * [[Class Method 케이스별 사용방법]]
   * [[페이징 처리 방법]]
-  * [[RESTFul 설계에 따른 HTTP METHOD, PUT, DELETE... 사용]]
 
 
 ### View 관련
