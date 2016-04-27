@@ -18,4 +18,4 @@
 ### View 관련
   * [[ContentType에 따른 뷰처리]]
   * [[Spring El 의 유용한 활용방법]]
-  * [[커스텀 태크]]
+  * [[커스텀 태크|ezframework-tag]]
