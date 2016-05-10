@@ -59,8 +59,6 @@ org.apache.commons.collections.map.ListOrderedMap 를 상속받아 구현되어 
 
 * View JSTL Case
 
-	* 추가 확장된 Method를 사용할 수 없다.
-
 	```jsp
 	<c:forEach var="sampleVo" items="${ sampleOneToOne }">
 	<tr>
@@ -68,6 +66,7 @@ org.apache.commons.collections.map.ListOrderedMap 를 상속받아 구현되어 
 		<td>${sampleVo.name}</td>
 		<td>${sampleVo.email}</td>
 		<td>${sampleVo.msg}</td>
+		<td>${sampleVo.getPhone('phone')}</td>
 		<td>${sampleVo.seq}</td>
 	</tr>
 	</c:forEach>
